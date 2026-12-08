@@ -30,7 +30,7 @@ const App = () => {
         <Route path="/admin" element={token ? <Layout /> : <Login />}>
           <Route index element={<Dashboard />} />
           <Route path="dashboard" element={<Dashboard />} />
-          <Route path="addblog" element={<AddBlog />} />
+          {/* <Route path="addblog" element={<AddBlog />} /> */}
           <Route path="listblog" element={<ListBlog />} />
           <Route path="comments" element={<Comments />} />
         </Route>

@@ -64,7 +64,7 @@ export const approveCommentById = async (req, res) => {
 };
 export const getDashBoardData = async (req, res) => {
   try {
-    const recentBlogs = await Blog.find({}).sort({ createdAt: -1 }).limit(5);
+    const recentBlogs = await Blog.find({}).sort({ createdAt: -1 }).limit(10);
     const comments = await Comment.countDocuments();
     const blogs = await Blog.countDocuments();
     const drafts = await Blog.countDocuments({ isPublished: false });

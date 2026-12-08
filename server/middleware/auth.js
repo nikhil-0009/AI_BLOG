@@ -23,7 +23,7 @@ const auth = async (req, res, next) => {
       };
       return next();
     }
-    // 🔥 Fetch full user (excluding password)
+    //  Fetch full user (excluding password)
     const user = await User.findById(decoded.id).select("-password");
   
     req.user = {

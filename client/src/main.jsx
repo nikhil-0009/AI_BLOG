@@ -8,7 +8,9 @@ import { Toaster } from 'react-hot-toast' //
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <AppProvider>
-      <Toaster position="top-right" reverseOrder={false} />
+      <Toaster position="top-right" reverseOrder={false} />       
+
+      {/*meaning of this line is to show the toast notification at the top right corner of the screen and the latest notification will be shown at the bottom of the stack. */}
       <App />
     </AppProvider>
   </BrowserRouter>
