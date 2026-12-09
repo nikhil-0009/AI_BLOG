@@ -24,5 +24,19 @@ pipeline {
             }
         }
 
+        stage('Docker Build') {
+    steps {
+        echo 'Building Backend Docker Image...'
+
+        sh 'docker build -t ai-blog-backend-ci ./server'
+
+        echo 'Building Frontend Docker Image...'
+
+        sh 'docker build -t ai-blog-frontend-ci ./client'
+
+        echo 'Both Docker images built successfully!'
+    }
+}
+
     }
 }
