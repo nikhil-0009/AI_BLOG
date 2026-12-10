@@ -1,10 +1,10 @@
 
 pipeline {
-    agent any    //runs on any available agent
+    agent any
 
-    stages {  // this block contains all the stages of the pipeline
+    stages {
 
-        stage('Checkout') { 
+        stage('Checkout') {
             steps {
                 checkout scm
                 echo 'Source code checked out successfully!'
@@ -25,18 +25,34 @@ pipeline {
         }
 
         stage('Docker Build') {
-    steps {
-        echo 'Building Backend Docker Image...'
+            steps {
+                echo 'Building Backend Docker Image...'
 
-        sh 'docker build -t ai-blog-backend-ci ./server'   //builds the backend Docker image using the Dockerfile in the server directory
+                sh 'docker build -t ai-blog-backend-ci:latest ./server'
 
-        echo 'Building Frontend Docker Image...'
+                echo 'Building Frontend Docker Image...'
 
-        sh 'docker build -t ai-blog-frontend-ci ./client'   //builds the frontend Docker image using the Dockerfile in the client directory
+                sh 'docker build -t ai-blog-frontend-ci:latest ./client'
 
-        echo 'Both Docker images built successfully!'
-    }
-}
+                echo 'Both Docker images built successfully!'
+            }
+        }
 
+        stage('Deploy') {
+            steps {
+                withCredentials([
+                    file(credentialsId: 'ai-blog-env', variable: 'BACKEND_ENV_FILE')
+                ]) {
+                    echo 'Deploying AI Blog application...'
+
+                    sh '''
+                        docker compose -p ai_blog_websitemajor-project up -d
+
+                        echo "Deployment status:"
+                        docker compose -p ai_blog_websitemajor-project ps
+                    '''
+                }
+            }
+        }
     }
 }
