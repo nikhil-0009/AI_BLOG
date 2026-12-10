@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     stages {
 
         stage('Checkout') {
@@ -46,13 +50,25 @@ pipeline {
                     echo 'Deploying AI Blog application...'
 
                     sh '''
-                        docker compose -p ai_blog_websitemajor-project up -d
-
-                        echo "Deployment status:"
+                        docker compose -p ai_blog_websitemajor-project up -d --wait --wait-timeout 120
                         docker compose -p ai_blog_websitemajor-project ps
                     '''
                 }
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'AI Blog CI/CD Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'AI Blog CI/CD Pipeline failed. Please check the console output.'
+        }
+
+        always {
+            echo 'Pipeline execution finished.'
         }
     }
 }

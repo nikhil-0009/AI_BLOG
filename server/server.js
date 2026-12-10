@@ -5,6 +5,7 @@ import connectDB from './configs/db.js'
 import adminRouter from './routes/adminRoutes.js'
 import blogRouter from './routes/blogRoutes.js'
 import userRouter from './routes/userRoutes.js'
+import mongoose from 'mongoose'
 const app=express()
 
 await connectDB()
@@ -15,6 +16,23 @@ app.use(express.json())
 app.get('/',(req,res)=>{
     res.send('API working')
 })
+
+app.get('/health', (req, res) => {
+    const dbConnected = mongoose.connection.readyState === 1
+
+    if (dbConnected) {
+        return res.status(200).json({
+            status: 'healthy',
+            database: 'connected'
+        })
+    }
+
+    return res.status(503).json({
+        status: 'unhealthy',
+        database: 'disconnected'
+    })
+})
+
 app.use('/api/admin',adminRouter)
 app.use('/api/blog',blogRouter)
 app.use('/api/user',userRouter)
