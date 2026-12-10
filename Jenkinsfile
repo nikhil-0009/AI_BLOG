@@ -28,11 +28,11 @@ pipeline {
     steps {
         echo 'Building Backend Docker Image...'
 
-        sh 'docker build -t ai-blog-backend-ci ./server'
+        sh 'docker build -t ai-blog-backend-ci ./server'   //builds the backend Docker image using the Dockerfile in the server directory
 
         echo 'Building Frontend Docker Image...'
 
-        sh 'docker build -t ai-blog-frontend-ci ./client'
+        sh 'docker build -t ai-blog-frontend-ci ./client'   //builds the frontend Docker image using the Dockerfile in the client directory
 
         echo 'Both Docker images built successfully!'
     }
